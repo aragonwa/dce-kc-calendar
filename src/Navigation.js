@@ -1,23 +1,28 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 function Navigation({ setView, view, setCurrentDate, currentDate }) {
+  const [todayClick, setTodayClick] = useState(false);
   useEffect(() => {
-    const monthId = document.getElementById("today-month");
-    const weekId = document.getElementById("today-week");
-    const weekIdMobile = document.getElementById("today-week-mobile");
-    if (monthId) {
-      monthId.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (setTodayClick) {
+      const monthId = document.getElementById("today-month");
+      const weekId = document.getElementById("today-week");
+      const weekIdMobile = document.getElementById("today-week-mobile");
+      if (monthId) {
+        monthId.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      if (weekId) {
+        weekId.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      if (weekIdMobile) {
+        weekIdMobile.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      setTodayClick(false);
     }
-    if (weekId) {
-      weekId.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-    if (weekIdMobile) {
-      weekIdMobile.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  }, [currentDate]);
+  }, [todayClick]);
   const setDateToToday = () => {
     var d = new Date();
     d.setHours(0, 0, 0, 0);
     setCurrentDate(d);
+    setTodayClick(true);
   };
   const setCurrentMonthPrevious = () => {
     var d = new Date(currentDate);
