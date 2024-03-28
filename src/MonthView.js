@@ -54,6 +54,7 @@ function MonthView({ currentDate, events }) {
     "Friday",
     "Saturday",
   ];
+
   const filteredEvents = filterByMonth(sortByDate(events));
   const groupedEvents = groupBy(filteredEvents, "date");
   const datesList = datesInMonth(
@@ -80,13 +81,16 @@ function MonthView({ currentDate, events }) {
   }
   return (
     <>
-      {datesArray.length <= 0 ? (
+      <div class="calendar-date-range">{getDateRangeMonth()}</div>
+
+      {filteredEvents.length <= 0 ? (
         <div class="calendar-event-details" style={{ alignSelf: "stretch" }}>
-          <div class="calendar-event-title">Nothing scheduled this month</div>
+          <div class="calendar-event-title" style={{ paddingLeft: "12px" }}>
+            Nothing scheduled this month
+          </div>
         </div>
       ) : (
         <>
-          <div class="calendar-date-range">{getDateRangeMonth()}</div>
           <div class="calendar-month-grid">
             {datesArray.map((event, i) => {
               const classes =

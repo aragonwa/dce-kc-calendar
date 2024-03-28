@@ -55,9 +55,12 @@ function WeekView({ currentDate, events }) {
   return (
     <>
       {groupedEvents.length <= 0 ? (
-        <div class="calendar-event-details" style={{ alignSelf: "stretch" }}>
-          <div class="calendar-event-title">Nothing scheduled this week</div>
-        </div>
+        <>
+          <div className="calendar-date-range">{getDateRangeWeek()}</div>
+          <div class="calendar-event-details" style={{ alignSelf: "stretch" }}>
+            <div class="calendar-event-title" style={{ paddingLeft: "12px" }}>Nothing scheduled this week</div>
+          </div>
+        </>
       ) : (
         <>
           <div className="calendar-date-range">{getDateRangeWeek()}</div>
