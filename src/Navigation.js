@@ -1,0 +1,95 @@
+function Navigation({ setView, view, setCurrentDate, currentDate }) {
+  const setDateToToday = () => {
+    var d = new Date();
+    d.setHours(0, 0, 0, 0);
+    setCurrentDate(d);
+  };
+  const setCurrentMonthPrevious = () => {
+    var d = new Date(currentDate);
+    d.setMonth(d.getMonth() - 1);
+    d.setHours(0, 0, 0, 0);
+    setCurrentDate(d);
+  };
+  const setCurrentMonthNext = () => {
+    var d = new Date(currentDate);
+    d.setMonth(d.getMonth() + 1);
+    d.setHours(0, 0, 0, 0);
+    setCurrentDate(d);
+  };
+  const setCurrentWeekNext = () => {
+    var d = new Date(currentDate);
+    d.setDate(d.getDate() + 7);
+    console.log(d);
+    d.setHours(0, 0, 0, 0);
+    setCurrentDate(d);
+  };
+  const setCurrentWeekPrevious = () => {
+    var d = new Date(currentDate);
+    d.setDate(d.getDate() - 7);
+    d.setHours(0, 0, 0, 0);
+    setCurrentDate(d);
+  };
+  return (
+    <div className="container">
+      <div className="row" style={{ justifyContent: "space-between" }}>
+        <div
+          className="btn-group"
+          role="group"
+          aria-label="Show Week or Month Buttons"
+        >
+          <button
+            type="button"
+            onClick={() => setView("week")}
+            className={`btn btn-primary ${view === "week" ? "active" : ""}`}
+            id="cal-week-btn"
+          >
+            Week
+          </button>
+          <button
+            onClick={() => setView("month")}
+            type="button"
+            className={`btn btn-primary ${view === "month" ? "active" : ""}`}
+            id="cal-month-btn"
+          >
+            Month
+          </button>
+          <br />
+        </div>
+        <div>
+          <button
+            type="button"
+            className="btn btn-primary-ghost-white"
+            id="today-btn"
+            onClick={setDateToToday}
+          >
+            Today
+          </button>
+          <button
+            type="button"
+            className="btn btn-primary"
+            id="previous-btn"
+            onClick={
+              view === "month"
+                ? setCurrentMonthPrevious
+                : setCurrentWeekPrevious
+            }
+          >
+            Previous
+          </button>
+          <button
+            type="button"
+            className="btn btn-primary"
+            id="next-btn"
+            onClick={
+              view === "month" ? setCurrentMonthNext : setCurrentWeekNext
+            }
+          >
+            Next
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default Navigation;

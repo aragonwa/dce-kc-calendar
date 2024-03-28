@@ -1,0 +1,60 @@
+import Navigation from "./Navigation";
+import Loading from "./Loading";
+import CalendarGrid from "./CalendarGrid";
+import { useState, useEffect } from "react";
+function App({ url }) {
+  const [data, setData] = useState([]);
+  const [currentDate, setCurrentDate] = useState(new Date());
+  const [view, setView] = useState("week");
+
+  useEffect(() => {
+    fetchEventsJSON(url)
+      .then((response) => response.json())
+      .then((res) => {
+        const eventMod = res.map((event) => {
+          const date = new Date(event.start_time);
+          return {
+            event: event.event_name,
+            link: event.url,
+            date: `${
+              date.getMonth() + 1
+            }/${date.getDate()}/${date.getFullYear()}`,
+          };
+        });
+        setData(eventMod);
+      });
+  }, []);
+
+  const fetchEventsJSON = (api_url) => {
+    // Get events from Today - 7 days
+    // const d = new Date();
+    // const dateMinus7 = new Date(d.setDate(d.getDate() - 7));
+    // let api_url = `${url}?$where=start_time > '${
+    //   dateMinus7.toISOString().split("T")[0]
+    // }'`;
+    // $where=start_time%20%3E%20%272023-01-01%27
+    return fetch(api_url);
+  };
+  return (
+    <>
+      <div className="calendar">
+        <Navigation
+          setView={setView}
+          view={view}
+          setCurrentDate={setCurrentDate}
+          currentDate={currentDate}
+        />
+        <div className="row">
+          <div className="container" id="cal-container">
+            {data.length <= 0 ? (
+              <Loading />
+            ) : (
+              <CalendarGrid data={data} view={view} currentDate={currentDate} />
+            )}
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+export default App;
