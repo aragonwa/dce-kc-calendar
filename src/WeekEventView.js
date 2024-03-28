@@ -21,6 +21,8 @@ const WeekEventView = ({ events }) => {
     <>
       <div
         className="calendar-date"
+        id={new Date(events.key).toLocaleDateString() ===
+          new Date().toLocaleDateString() ? "today-week": ""}
         style={
           new Date(events.key).toLocaleDateString() ===
           new Date().toLocaleDateString()
@@ -41,6 +43,8 @@ const WeekEventView = ({ events }) => {
             <div className="calendar-event">
               <div
                 className="calendar-date"
+                id={new Date(events.key).toLocaleDateString() ===
+                  new Date().toLocaleDateString() ? "today-week-mobile": ""}
                 style={
                   new Date(events.key).toLocaleDateString() ===
                   new Date().toLocaleDateString()

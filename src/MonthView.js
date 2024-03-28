@@ -91,7 +91,7 @@ function MonthView({ currentDate, events }) {
         </div>
       ) : (
         <>
-          <div class="calendar-month-grid">
+          <div class="calendar-month-grid" >
             {datesArray.map((event, i) => {
               const classes =
                 event.values.length <= 0
@@ -109,6 +109,8 @@ function MonthView({ currentDate, events }) {
                   >
                     <div
                       className="calendar-month-date "
+                      id={ new Date(event.key).toLocaleDateString() ===
+                        new Date().toLocaleDateString() ? "today-month" : ""}
                       style={
                         new Date(event.key).toLocaleDateString() ===
                         new Date().toLocaleDateString()
