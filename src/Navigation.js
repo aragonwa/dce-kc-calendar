@@ -86,8 +86,9 @@ function Navigation({ setView, view, setCurrentDate, currentDate }) {
           </button>
           <button
             type="button"
-            className="btn btn-primary"
+            className="btn btn-secondary"
             id="previous-btn"
+            title={view === "month" ? "Previous month" : "Previous week"}
             onClick={
               view === "month"
                 ? setCurrentMonthPrevious
@@ -100,8 +101,9 @@ function Navigation({ setView, view, setCurrentDate, currentDate }) {
           </button>
           <button
             type="button"
-            className="btn btn-primary"
+            className="btn btn-secondary"
             id="next-btn"
+            title={view === "month" ? "Next month" : "Next week"}
             onClick={
               view === "month" ? setCurrentMonthNext : setCurrentWeekNext
             }
