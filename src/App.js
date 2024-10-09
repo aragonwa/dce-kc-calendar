@@ -11,14 +11,15 @@ function App({ url }) {
     fetchEventsJSON(url)
       .then((response) => response.json())
       .then((res) => {
-        const eventMod = res.map((event) => {
+        const eventMod = res.map((event, i) => {
           const date = new Date(event.start_time);
           return {
+            id: i,
+            eventDetails: event.event_description_details,
             event: event.event_name,
             link: event.url,
-            date: `${
-              date.getMonth() + 1
-            }/${date.getDate()}/${date.getFullYear()}`,
+            date: `${date.getMonth() + 1
+              }/${date.getDate()}/${date.getFullYear()}`,
           };
         });
         setData(eventMod);

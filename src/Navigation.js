@@ -95,7 +95,7 @@ function Navigation({ setView, view, setCurrentDate, currentDate }) {
                 : setCurrentWeekPrevious
             }
           >
-            <span class="material-icons" style={{ verticalAlign: "middle" }}>
+            <span className="material-icons" style={{ verticalAlign: "middle" }}>
               chevron_left
             </span>
           </button>
@@ -108,7 +108,7 @@ function Navigation({ setView, view, setCurrentDate, currentDate }) {
               view === "month" ? setCurrentMonthNext : setCurrentWeekNext
             }
           >
-            <span class="material-icons" style={{ verticalAlign: "middle" }}>
+            <span className="material-icons" style={{ verticalAlign: "middle" }}>
               chevron_right
             </span>
           </button>

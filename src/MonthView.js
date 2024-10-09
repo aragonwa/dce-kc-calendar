@@ -1,3 +1,6 @@
+import { Modal } from './Modal';
+import { useState } from 'react';
+
 function MonthView({ currentDate, events }) {
   const datesInMonth = (month, year) => {
     return new Date(year, month + 1, 0).getDate();
@@ -79,19 +82,27 @@ function MonthView({ currentDate, events }) {
       datesArray.push(data);
     }
   }
+
+  const [modalData, setModalData] = useState({});
+  const launchModal = (e, key) => {
+    e.preventDefault();
+    setModalData(events.filter(item => { return item.id === key; })[0]);
+    window.$('#exampleModal').modal();
+  };
+
   return (
     <>
-      <div class="calendar-date-range">{getDateRangeMonth()}</div>
+      <div className="calendar-date-range">{getDateRangeMonth()}</div>
 
       {filteredEvents.length <= 0 ? (
-        <div class="calendar-event-details" style={{ alignSelf: "stretch" }}>
-          <div class="calendar-event-title" style={{ paddingLeft: "12px" }}>
+        <div className="calendar-event-details" style={{ alignSelf: "stretch" }}>
+          <div className="calendar-event-title" style={{ paddingLeft: "12px" }}>
             Nothing scheduled this month
           </div>
         </div>
       ) : (
         <>
-          <div class="calendar-month-grid" >
+          <div className="calendar-month-grid" >
             {datesArray.map((event, i) => {
               const classes =
                 event.values.length <= 0
@@ -109,25 +120,25 @@ function MonthView({ currentDate, events }) {
                   >
                     <div
                       className="calendar-month-date "
-                      id={ new Date(event.key).toLocaleDateString() ===
+                      id={new Date(event.key).toLocaleDateString() ===
                         new Date().toLocaleDateString() ? "today-month" : ""}
                       style={
                         new Date(event.key).toLocaleDateString() ===
-                        new Date().toLocaleDateString()
+                          new Date().toLocaleDateString()
                           ? {
-                              color: "white",
-                              backgroundColor: "var(--primary)",
-                            }
+                            color: "white",
+                            backgroundColor: "var(--primary)",
+                          }
                           : {}
                       }
                     >
                       {new Date(event.key).getDate()} -{" "}
                       {days[new Date(event.key).getDay()].slice(0, 3)}
                     </div>
-                    {event.values.map((e, i) => {
+                    {event.values.map((evt, i) => {
                       return (
                         <div className="calendar-month-details">
-                          <a href={e.link}>{e.event}</a>
+                          <a onClick={(e) => { launchModal(e, evt.id); }} href='#'>{evt.event}</a>
                         </div>
                       );
                     })}
@@ -136,6 +147,7 @@ function MonthView({ currentDate, events }) {
               );
             })}
           </div>
+          <Modal modalData={modalData} />
         </>
       )}
     </>

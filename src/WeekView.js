@@ -1,13 +1,15 @@
 import WeekEventView from "./WeekEventView";
-
-const sortByDate = (events) => {
-  events.sort(function (a, b) {
-    return new Date(a.date) - new Date(b.date);
-  });
-  return events;
-};
+import { Modal } from './Modal';
+import { useState } from 'react';
 
 function WeekView({ currentDate, events }) {
+  const [modalData, setModalData] = useState({});
+
+  const launchModal = (e, key) => {
+    e.preventDefault();
+    setModalData(events.filter(item => { return item.id === key; })[0]);
+    window.$('#exampleModal').modal();
+  };
   const filterByWeek = (events) => {
     const first = currentDate.getDate() - currentDate.getDay();
     const options = { month: "numeric", day: "numeric", year: "numeric" };
@@ -57,21 +59,28 @@ function WeekView({ currentDate, events }) {
       {groupedEvents.length <= 0 ? (
         <>
           <div className="calendar-date-range">{getDateRangeWeek()}</div>
-          <div class="calendar-event-details" style={{ alignSelf: "stretch" }}>
-            <div class="calendar-event-title" style={{ paddingLeft: "12px" }}>Nothing scheduled this week</div>
+          <div className="calendar-event-details" style={{ alignSelf: "stretch" }}>
+            <div className="calendar-event-title" style={{ paddingLeft: "12px" }}>Nothing scheduled this week</div>
           </div>
         </>
       ) : (
         <>
           <div className="calendar-date-range">{getDateRangeWeek()}</div>
           <div className="calendar-grid">
-            {groupedEvents.map((events) => {
-              return <WeekEventView events={events} />;
+            {groupedEvents.map((events, i) => {
+              return <WeekEventView launchModal={launchModal} events={events} key={i} />;
             })}
           </div>
+          <Modal modalData={modalData} />
         </>
       )}
     </>
   );
 }
 export default WeekView;
+const sortByDate = (events) => {
+  events.sort(function (a, b) {
+    return new Date(a.date) - new Date(b.date);
+  });
+  return events;
+};
