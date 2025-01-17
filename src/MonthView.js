@@ -5,6 +5,9 @@ function MonthView({ currentDate, events }) {
   const datesInMonth = (month, year) => {
     return new Date(year, month + 1, 0).getDate();
   };
+  const lastDayOfMonth = (year, month) => {
+    return new Date(year, month, 0);
+  };
   const sortByDate = (events) => {
     events.sort(function (a, b) {
       return new Date(a.date) - new Date(b.date);
@@ -27,7 +30,7 @@ function MonthView({ currentDate, events }) {
     const month = currentDate.getMonth() + 1;
     const year = currentDate.getFullYear();
     const first = new Date(`${month}/1/${year}`);
-    const last = new Date(`${month}/${datesInMonth(month, year)}/${year}`);
+    const last = new Date(`${month}/${lastDayOfMonth(year, month).getDate()}/${year}`);
     const filterEvents = events.filter(function (event) {
       return (
         new Date(event.date) >= new Date(first) &&
