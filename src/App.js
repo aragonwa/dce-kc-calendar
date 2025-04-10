@@ -2,10 +2,10 @@ import Navigation from "./Navigation";
 import Loading from "./Loading";
 import CalendarGrid from "./CalendarGrid";
 import { useState, useEffect } from "react";
-function App({ url }) {
+function App({ url, defaultView }) {
   const [data, setData] = useState([]);
   const [currentDate, setCurrentDate] = useState(new Date());
-  const [view, setView] = useState("week");
+  const [view, setView] = useState(defaultView || "week");
 
   useEffect(() => {
     fetchEventsJSON(url)
@@ -18,8 +18,9 @@ function App({ url }) {
             eventDetails: event.event_description_details,
             event: event.event_name,
             link: event.url,
-            date: `${date.getMonth() + 1
-              }/${date.getDate()}/${date.getFullYear()}`,
+            date: `${
+              date.getMonth() + 1
+            }/${date.getDate()}/${date.getFullYear()}`,
           };
         });
         setData(eventMod);
