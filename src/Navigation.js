@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-function Navigation({ setView, view, setCurrentDate, currentDate }) {
+function Navigation({ setView, view, setCurrentDate, currentDate, toggleFilters }) {
   const [todayClick, setTodayClick] = useState(false);
   useEffect(() => {
     if (setTodayClick) {
@@ -51,7 +51,7 @@ function Navigation({ setView, view, setCurrentDate, currentDate }) {
   };
   return (
     <div className="container">
-      <div className="row" style={{ justifyContent: "space-between" }}>
+      <div className="row" >
         <div
           className="btn-group"
           role="group"
@@ -72,17 +72,6 @@ function Navigation({ setView, view, setCurrentDate, currentDate }) {
             id="cal-month-btn"
           >
             Month
-          </button>
-          <br />
-        </div>
-        <div>
-          <button
-            type="button"
-            className="btn btn-primary-ghost-white"
-            id="today-btn"
-            onClick={setDateToToday}
-          >
-            Today
           </button>
           <button
             type="button"
@@ -112,6 +101,24 @@ function Navigation({ setView, view, setCurrentDate, currentDate }) {
               chevron_right
             </span>
           </button>
+          <button
+            type="button"
+            className="btn btn-primary"
+            id="today-btn"
+            onClick={setDateToToday}
+          >
+            Today
+          </button>
+          <button 
+            type="button" 
+            className="btn btn-primary" 
+            id="filter-btn" title="Filter events"
+            onClick={() => {toggleFilters()}}>
+              <span className="material-icons" style={{verticalAlign: 'middle'}}>
+                tune
+              </span>
+          </button>
+
         </div>
       </div>
     </div>

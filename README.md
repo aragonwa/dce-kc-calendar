@@ -1,3 +1,28 @@
+###### ###########################################
+###### ###########################################
+###### ###########################################
+# IMPORTANT NOTES FOR DEV AND PROD BUILD
+API default URL: https://data.kingcounty.gov/resource/grxi-zqg2.json?$where=start_time%20%3E%20%272023-01-01%27&display_on_kc_home_page=true
+
+Below are necessary query string parameters:
+
+    - $where=start_time%20%3E%20%272023-01-01
+        - keeps SOCRATA from returning everything from all time 
+
+    - "display_on_kc_home_page": true
+        - tag that is used to keep department events from being displayed on the general/all-up calendar
+
+FOR LOCAL DEV: 
+    - In the index.js file use the  const SOCRATA_API = 'https://data.kingcounty.gov/resource/grxi-zqg2.json';
+
+FOR PROD BUILD
+    - In the index.js file use the  const SOCRATA_API = window.SOCRATA;
+
+
+###### ###########################################
+###### ###########################################
+###### ###########################################
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).

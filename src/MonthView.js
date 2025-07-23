@@ -1,4 +1,5 @@
 import { Modal } from './Modal';
+import { MultiModal } from './MultiModal';
 import { useState } from 'react';
 
 function MonthView({ currentDate, events }) {
@@ -87,14 +88,20 @@ function MonthView({ currentDate, events }) {
   }
 
   const [modalData, setModalData] = useState({});
-  const launchModal = (e, key) => {
+  const[multiModalData, setMultiModalData] = useState({});
+
+  const launchMultiModal = (e, eventsData, date) => {
     e.preventDefault();
-    setModalData(events.filter(item => { return item.id === key; })[0]);
-    window.$('#exampleModal').modal();
+    var allData = {};
+    allData.events = eventsData;
+    allData.date = date;
+    setMultiModalData(allData);
+    window.$('#exampleMultiModal').modal();
   };
 
   return (
     <>
+
       <div className="calendar-date-range">{getDateRangeMonth()}</div>
 
       {filteredEvents.length <= 0 ? (
@@ -105,12 +112,18 @@ function MonthView({ currentDate, events }) {
         </div>
       ) : (
         <>
-          <div className="calendar-month-grid" >
+          <div className="calendar-month-grid calendar-new" >
             {datesArray.map((event, i) => {
+              const eventLength = event.values.length;
+              const eventDate =  new Date(event.key).getDate() + " - " + days[new Date(event.key).getDay()].slice(0, 3);
               const classes =
                 event.values.length <= 0
                   ? `calendar-month-event d-none d-lg-block`
                   : `calendar-month-event `;
+              const eventClasses = 
+                event.values.length <= 0
+                  ? `no-events`
+                  : `has-events `;
               return (
                 <>
                   <div
@@ -138,19 +151,27 @@ function MonthView({ currentDate, events }) {
                       {new Date(event.key).getDate()} -{" "}
                       {days[new Date(event.key).getDay()].slice(0, 3)}
                     </div>
-                    {event.values.map((evt, i) => {
+                    {event.values.slice(0,3).map((evt, i) => {
                       return (
                         <div className="calendar-month-details">
-                          <a onClick={(e) => { launchModal(e, evt.id); }} href='#'>{evt.event}</a>
+                          <a href={evt.link}>{evt.event}</a>
                         </div>
                       );
                     })}
+                    <div
+                      className={eventClasses}
+                    >
+                      {eventLength === 0 ? <div dangerouslySetInnerHTML={{ __html: "No events" }} /> : ""}
+                      {eventLength > 1 ? <button type="button" onClick={(e) => { launchMultiModal(e, event.values, eventDate) }} className="show-events-btn btn btn-secondary" dangerouslySetInnerHTML={{ __html: "Show events - " + eventLength }} />: ""}
+                      {eventLength === 1 ? <a href={event.values[0].link}>Show event</a> : ""}
+                    </div>
                   </div>
                 </>
               );
             })}
           </div>
           <Modal modalData={modalData} />
+          <MultiModal modalData={multiModalData}/>
         </>
       )}
     </>
