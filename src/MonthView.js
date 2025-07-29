@@ -127,6 +127,7 @@ function MonthView({ currentDate, events }) {
               return (
                 <>
                   <div
+                    key={i}
                     className={classes}
                     style={
                       i === 0
@@ -153,7 +154,7 @@ function MonthView({ currentDate, events }) {
                     </div>
                     {event.values.slice(0,3).map((evt, i) => {
                       return (
-                        <div className="calendar-month-details">
+                        <div key={i} className="calendar-month-details">
                           <a href={evt.link}>{evt.event}</a>
                         </div>
                       );

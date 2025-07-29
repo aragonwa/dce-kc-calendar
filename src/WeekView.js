@@ -41,6 +41,21 @@ function WeekView({ currentDate, events }) {
   const filteredEvents = filterByWeek(sortByDate(events));
   const groupedEvents = groupBy(filteredEvents, "date");
 
+  // After grouping events, fill in missing days using m/d/yyyy format
+  const weekDays = [0, 1, 2, 3, 4, 5, 6];
+  const first = currentDate.getDate() - currentDate.getDay();
+  const weekStart = new Date(currentDate);
+  weekStart.setDate(first);
+  const options = { month: "numeric", day: "numeric", year: "numeric" };
+  const fullWeek = weekDays.map((d) => {
+    const dayDate = new Date(weekStart);
+    dayDate.setDate(weekStart.getDate() + d);
+    const dayKey = dayDate.toLocaleString("en-US", options);
+    // Find matching group for this day
+    const found = groupedEvents.find(ev => ev.key === dayKey);
+    return found || { key: dayKey, values: [] };
+  });
+
   const getDateRangeWeek = () => {
     const first = currentDate.getDate() - currentDate.getDay();
 
@@ -55,26 +70,24 @@ function WeekView({ currentDate, events }) {
     return `${firstDate} - ${lastDate}`;
   };
   return (
-    <>
-      {groupedEvents.length <= 0 ? (
-        <>
-          <div className="calendar-date-range">{getDateRangeWeek()}</div>
-          <div className="calendar-event-details" style={{ alignSelf: "stretch" }}>
-            <div className="calendar-event-title" style={{ paddingLeft: "12px" }}>Nothing scheduled this week</div>
-          </div>
-        </>
-      ) : (
+    // <>
+    //   {groupedEvents.length <= 0 ? (
+    //     <>
+    //       <div className="calendar-date-range">{getDateRangeWeek()}</div>
+    //       <div className="calendar-event-details" style={{ alignSelf: "stretch" }}>
+    //         <div className="calendar-event-title" style={{ paddingLeft: "12px" }}>Nothing scheduled this week</div>
+    //       </div>
+    //     </>
+    //   ) : (
         <>
           <div className="calendar-date-range">{getDateRangeWeek()}</div>
           <div className="calendar-grid">
-            {groupedEvents.map((events, i) => {
-              return <WeekEventView launchModal={launchModal} events={events} key={i} />;
-            })}
+            <WeekEventView launchModal={launchModal} events={fullWeek} />
           </div>
           <Modal modalData={modalData} />
         </>
-      )}
-    </>
+      // )}
+  //   </>
   );
 }
 export default WeekView;
