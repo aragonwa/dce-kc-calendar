@@ -37,8 +37,8 @@ const WeekEventView = ({ events, launchModal }) => {
                         <div className="calendar-date-date">{d}</div>
                       </div>
                       <div className="calendar-event-details">
-                        <div className="calendar-event-title">{event.event}</div>
-                        <a className="calendar-event-link" onClick={(e) => { launchModal(e, event.id); }} href="#">View More</a>
+                        <div className="calendar-event-title"><a className="calendar-event-link" onClick={(e) => { launchModal(e, event.id); }} href="#">{event.event}</a></div>
+                        
                       </div>
                     </div>
                   ))
