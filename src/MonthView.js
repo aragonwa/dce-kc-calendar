@@ -88,6 +88,13 @@ function MonthView({ currentDate, events }) {
   }
 
   const [modalData, setModalData] = useState({});
+  // Earl copied these lines 91 - 97 from WeekView.js. It looks like this used to have a modal but was removed in favor of multimodal
+    const launchModal = (e, key) => {
+    e.preventDefault();
+    setModalData(events.filter(item => { return item.id === key; })[0]);
+    window.$('#exampleModal').modal();
+  };
+
   const[multiModalData, setMultiModalData] = useState({});
 
   const launchMultiModal = (e, eventsData, date) => {
@@ -155,7 +162,7 @@ function MonthView({ currentDate, events }) {
                     {event.values.slice(0,3).map((evt, i) => {
                       return (
                         <div key={i} className="calendar-month-details">
-                          <a className="calendar-event-link" onClick={(e) => { launchModal(e, event.id); }} href="#">{evt.event}</a>
+                          <a className="calendar-event-link" onClick={(e) => launchModal(e, evt.id)} href="#">{evt.event}</a>
                         </div>
                       );
                     })}
