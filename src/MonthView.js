@@ -179,7 +179,8 @@ function MonthView({ currentDate, events }) {
             })}
           </div>
           <Modal modalData={modalData} />
-          <MultiModal modalData={multiModalData}/>
+          <MultiModal modalData={multiModalData} launchModal={launchModal} />
+
         </>
       )}
     </>
