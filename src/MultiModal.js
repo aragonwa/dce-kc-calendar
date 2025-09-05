@@ -11,12 +11,7 @@ return (
             <h5 className="modal-title"  id="exampleModalLabel">
               Events on {modalData?.date}
             </h5>
-            <button
-              type="button"
-              className="close"
-              data-dismiss="modal"
-              aria-label="Close"
-            ><span aria-hidden="true">&times;</span></button>
+            <button type="button" className="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
           </div>
 
           <div className="modal-body">
@@ -26,9 +21,9 @@ return (
                   <a
                     href="#"
                     onClick={(e) => {
-                      // 👉 close MultiModal
+                      //  close MultiModal
                       window.$('#exampleMultiModal').modal('hide');
-                      // 👉 open single-event Modal
+                      //  open single-event Modal
                       launchModal(e, evt.id);
                     }}
                     className="calendar-event-link"
