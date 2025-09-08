@@ -171,7 +171,7 @@ function MonthView({ currentDate, events }) {
                     >
                       {eventLength === 0 ? <div dangerouslySetInnerHTML={{ __html: "No events" }} /> : ""}
                       {eventLength > 1 ? <button type="button" onClick={(e) => { launchMultiModal(e, event.values, eventDate) }} className="show-events-btn btn btn-secondary" dangerouslySetInnerHTML={{ __html: "Show events - " + eventLength }} />: ""}
-                      {eventLength === 1 ? <a href={event.values[0].link}>Show event</a> : ""}
+                      {eventLength === 1 ? (<a href="#" onClick={(e) => launchModal(e, event.values[0].id)}>Show event</a>) : ""}
                     </div>
                   </div>
                 </>
