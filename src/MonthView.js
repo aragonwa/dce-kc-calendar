@@ -88,6 +88,13 @@ function MonthView({ currentDate, events }) {
   }
 
   const [modalData, setModalData] = useState({});
+  // Earl copied these lines 91 - 97 from WeekView.js. It looks like this used to have a modal but was removed in favor of multimodal
+    const launchModal = (e, key) => {
+    e.preventDefault();
+    setModalData(events.filter(item => { return item.id === key; })[0]);
+    window.$('#exampleModal').modal();
+  };
+
   const[multiModalData, setMultiModalData] = useState({});
 
   const launchMultiModal = (e, eventsData, date) => {
@@ -155,7 +162,7 @@ function MonthView({ currentDate, events }) {
                     {event.values.slice(0,3).map((evt, i) => {
                       return (
                         <div key={i} className="calendar-month-details">
-                          <a href={evt.link}>{evt.event}</a>
+                          <a className="calendar-event-link" onClick={(e) => launchModal(e, evt.id)} href="#">{evt.event}</a>
                         </div>
                       );
                     })}
@@ -164,7 +171,7 @@ function MonthView({ currentDate, events }) {
                     >
                       {eventLength === 0 ? <div dangerouslySetInnerHTML={{ __html: "No events" }} /> : ""}
                       {eventLength > 1 ? <button type="button" onClick={(e) => { launchMultiModal(e, event.values, eventDate) }} className="show-events-btn btn btn-secondary" dangerouslySetInnerHTML={{ __html: "Show events - " + eventLength }} />: ""}
-                      {eventLength === 1 ? <a href={event.values[0].link}>Show event</a> : ""}
+                      {eventLength === 1 ? (<a href="#" onClick={(e) => launchModal(e, event.values[0].id)}>Show event</a>) : ""}
                     </div>
                   </div>
                 </>
@@ -172,7 +179,8 @@ function MonthView({ currentDate, events }) {
             })}
           </div>
           <Modal modalData={modalData} />
-          <MultiModal modalData={multiModalData}/>
+          <MultiModal modalData={multiModalData} launchModal={launchModal} />
+
         </>
       )}
     </>
