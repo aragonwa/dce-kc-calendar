@@ -2,7 +2,7 @@ export const Modal = ({ modalData }) => {
   return (
     <>
       <div className="modal fade show" id="exampleModal" tabIndex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true" >
-        <div className="modal-dialog  modal-lg">
+        <div className="modal-dialog modal-dialog-centered modal-lg">
           <div className="modal-content" >
             <div className="modal-header" style={{ padding: '20px' }}>
               <h5 className="modal-title" id="exampleModalLabel">{modalData.event}</h5>
