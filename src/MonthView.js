@@ -155,7 +155,7 @@ function MonthView({ currentDate, events }) {
                     {event.values.slice(0,3).map((evt, i) => {
                       return (
                         <div key={i} className="calendar-month-details">
-                          <a href={evt.link}>{evt.event}</a>
+                          <a className="calendar-event-link" onClick={(e) => { launchModal(e, event.id); }} href="#">{evt.event}</a>
                         </div>
                       );
                     })}
