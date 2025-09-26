@@ -18,6 +18,7 @@
     "eject": "react-scripts eject",
     "deploy": "surge build --domain kc-calendar.surge.sh"
   },
+
   "browserslist": {
     "production": [
       ">0.2%",
