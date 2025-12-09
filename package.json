@@ -18,7 +18,6 @@
     "eject": "react-scripts eject",
     "deploy": "surge build --domain kc-calendar.surge.sh"
   },
-
   "browserslist": {
     "production": [
       ">0.2%",
@@ -32,6 +31,7 @@
     ]
   },
   "devDependencies": {
+    "@babel/plugin-proposal-private-property-in-object": "*",
     "surge": "^0.23.1"
   }
 }
