@@ -4,6 +4,8 @@ import CalendarGrid from "./CalendarGrid";
 import { useState, useEffect } from "react";
 import { fetchEventsJSON } from "./utils/api";
 import Filters from "./Filters";
+import "./calendar.css";
+
 function App({ url, defaultView }) {
   const [data, setData] = useState([]);
   const [currentDate, setCurrentDate] = useState(new Date());
@@ -52,8 +54,8 @@ function App({ url, defaultView }) {
           currentDate={currentDate}
           toggleFilters={toggleFilters}
         />
-        <div className="row filter-row smooth-transition" id="filterRow">
-          <Filters data={data} setFilteredData={setFilteredData}  />
+        <div className={`row filter-row smooth-transition`} id="filterRow">
+          <Filters data={data} setFilteredData={setFilteredData} />
         </div>
         <div className="row">
           <div className="container" id="cal-container">

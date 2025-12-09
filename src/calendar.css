@@ -238,6 +238,9 @@
   padding-top: 0;
   padding-bottom: 0;
 }
+.calendar.version-update .filter-row:not(.visible) {
+  visibility: hidden;
+}
 
 .calendar.version-update .filter-row.visible {
   opacity: 1;
@@ -337,7 +340,14 @@
   text-decoration: inherit !important;
   border-bottom: 3px solid var(--primary-ghost) !important;
 }
-
+.calendar.version-update button#filter-btn:focus {
+  outline-style: auto !important;
+  outline-width: unset !important;
+}
+.calendar.version-update button#today-btn:focus {
+  outline-style: auto !important;
+  outline-width: unset !important;
+}
 .calendar.version-update button#cal-week-btn {
   padding-right: 10px;
   padding-left: 10px;
@@ -476,8 +486,10 @@
   .has-events
   button:focus {
   border-color: none;
-  outline: none;
+  /* outline: none; */
   box-shadow: none;
+  outline-style: auto !important;
+  outline-width: unset !important;
 }
 
 .calendar.version-update .calendar-month-grid .calendar-month-details a {

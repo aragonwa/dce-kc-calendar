@@ -1,6 +1,6 @@
 import { Modal } from './Modal';
 import { MultiModal } from './MultiModal';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 function MonthView({ currentDate, events }) {
   const datesInMonth = (month, year) => {
@@ -88,20 +88,34 @@ function MonthView({ currentDate, events }) {
   }
 
   const [modalData, setModalData] = useState({});
+  const [previousElement, setPreviousElement] = useState(null);
+  useEffect(() => {
+    // When modal closes, return focus to the triggering element
+    window.$('#exampleModal').on('hidden.bs.modal', function () {
+      if (previousElement) previousElement.focus({ focusVisible: true });
+    });
+  }, [previousElement]);
+  useEffect(() => {
+    window.$('#exampleMultiModal').on('hidden.bs.modal', function () {
+      if (previousElement) previousElement.focus({ focusVisible: true });
+    });
+  }, [previousElement]);
   // Earl copied these lines 91 - 97 from WeekView.js. It looks like this used to have a modal but was removed in favor of multimodal
-    const launchModal = (e, key) => {
+  const launchModal = (e, key) => {
     e.preventDefault();
+    setPreviousElement(e.target);
     setModalData(events.filter(item => { return item.id === key; })[0]);
     window.$('#exampleModal').modal();
   };
 
-  const[multiModalData, setMultiModalData] = useState({});
+  const [multiModalData, setMultiModalData] = useState({});
 
   const launchMultiModal = (e, eventsData, date) => {
     e.preventDefault();
     var allData = {};
     allData.events = eventsData;
     allData.date = date;
+    setPreviousElement(e.target);
     setMultiModalData(allData);
     window.$('#exampleMultiModal').modal();
   };
@@ -122,12 +136,12 @@ function MonthView({ currentDate, events }) {
           <div className="calendar-month-grid calendar-new" >
             {datesArray.map((event, i) => {
               const eventLength = event.values.length;
-              const eventDate =  new Date(event.key).getDate() + " - " + days[new Date(event.key).getDay()].slice(0, 3);
+              const eventDate = new Date(event.key).getDate() + " - " + days[new Date(event.key).getDay()].slice(0, 3);
               const classes =
                 event.values.length <= 0
                   ? `calendar-month-event d-none d-lg-block`
                   : `calendar-month-event `;
-              const eventClasses = 
+              const eventClasses =
                 event.values.length <= 0
                   ? `no-events`
                   : `has-events `;
@@ -159,7 +173,7 @@ function MonthView({ currentDate, events }) {
                       {new Date(event.key).getDate()} -{" "}
                       {days[new Date(event.key).getDay()].slice(0, 3)}
                     </div>
-                    {event.values.slice(0,3).map((evt, i) => {
+                    {event.values.slice(0, 3).map((evt, i) => {
                       return (
                         <div key={i} className="calendar-month-details">
                           <a className="calendar-event-link" onClick={(e) => launchModal(e, evt.id)} href="#">{evt.event}</a>
@@ -170,7 +184,7 @@ function MonthView({ currentDate, events }) {
                       className={eventClasses}
                     >
                       {eventLength === 0 ? <div dangerouslySetInnerHTML={{ __html: "No events" }} /> : ""}
-                      {eventLength > 1 ? <button type="button" onClick={(e) => { launchMultiModal(e, event.values, eventDate) }} className="show-events-btn btn btn-secondary" dangerouslySetInnerHTML={{ __html: "Show events - " + eventLength }} />: ""}
+                      {eventLength > 1 ? <button type="button" onClick={(e) => { launchMultiModal(e, event.values, eventDate); }} className={`show-events-btn btn btn-secondary`} dangerouslySetInnerHTML={{ __html: "Show events - " + eventLength }} /> : ""}
                       {eventLength === 1 ? (<a href="#" onClick={(e) => launchModal(e, event.values[0].id)}>Show event</a>) : ""}
                     </div>
                   </div>
@@ -179,7 +193,7 @@ function MonthView({ currentDate, events }) {
             })}
           </div>
           <Modal modalData={modalData} />
-          <MultiModal modalData={multiModalData} launchModal={launchModal} />
+          <MultiModal modalData={multiModalData} launchModal={launchModal} setPreviousElement={setPreviousElement} />
 
         </>
       )}

@@ -1,15 +1,24 @@
 import WeekEventView from "./WeekEventView";
 import { Modal } from './Modal';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 function WeekView({ currentDate, events }) {
   const [modalData, setModalData] = useState({});
-
+  const [previousElement, setPreviousElement] = useState(null);
   const launchModal = (e, key) => {
     e.preventDefault();
+    setPreviousElement(e.target);
     setModalData(events.filter(item => { return item.id === key; })[0]);
     window.$('#exampleModal').modal();
   };
+  useEffect(() => {
+    // When modal closes, return focus to the triggering element
+    window.$('#exampleModal').on('hidden.bs.modal', function () {
+      if (previousElement) previousElement.focus({ focusVisible: true });
+    });
+  }, [previousElement]);
+
+
   const filterByWeek = (events) => {
     const first = currentDate.getDate() - currentDate.getDay();
     const options = { month: "numeric", day: "numeric", year: "numeric" };
@@ -79,15 +88,15 @@ function WeekView({ currentDate, events }) {
     //       </div>
     //     </>
     //   ) : (
-        <>
-          <div className="calendar-date-range">{getDateRangeWeek()}</div>
-          <div className="calendar-grid">
-            <WeekEventView launchModal={launchModal} events={fullWeek} />
-          </div>
-          <Modal modalData={modalData} />
-        </>
-      // )}
-  //   </>
+    <>
+      <div className="calendar-date-range">{getDateRangeWeek()}</div>
+      <div className="calendar-grid">
+        <WeekEventView launchModal={launchModal} events={fullWeek} />
+      </div>
+      <Modal modalData={modalData} />
+    </>
+    // )}
+    //   </>
   );
 }
 export default WeekView;
