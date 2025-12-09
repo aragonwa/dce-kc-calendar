@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+
 function Navigation({ setView, view, setCurrentDate, currentDate, toggleFilters }) {
   const [todayClick, setTodayClick] = useState(false);
   useEffect(() => {
@@ -8,13 +9,23 @@ function Navigation({ setView, view, setCurrentDate, currentDate, toggleFilters 
       const weekIdMobile = document.getElementById("today-week-mobile");
       if (monthId) {
         monthId.scrollIntoView({ behavior: "smooth", block: "start" });
+        monthId.setAttribute("tabindex", "-1");
+        monthId.focus({ focusVisible: true });
+        monthId.removeAttribute("tabindex");
       }
       if (weekId) {
         weekId.scrollIntoView({ behavior: "smooth", block: "start" });
+        weekId.setAttribute("tabindex", "-1");
+        weekId.focus({ focusVisible: true });
+        weekId.removeAttribute("tabindex");
       }
       if (weekIdMobile) {
         weekIdMobile.scrollIntoView({ behavior: "smooth", block: "start" });
+        weekIdMobile.setAttribute("tabindex", "-1");
+        weekIdMobile.focus({ focusVisible: true });
+        weekIdMobile.removeAttribute("tabindex");
       }
+
       setTodayClick(false);
     }
   }, [todayClick]);
@@ -103,20 +114,20 @@ function Navigation({ setView, view, setCurrentDate, currentDate, toggleFilters 
           </button>
           <button
             type="button"
-            className="btn btn-primary"
+            className={`btn btn-primary`}
             id="today-btn"
             onClick={setDateToToday}
           >
             Today
           </button>
-          <button 
-            type="button" 
-            className="btn btn-primary" 
+          <button
+            type="button"
+            className={`btn btn-primary`}
             id="filter-btn" title="Filter events"
-            onClick={() => {toggleFilters()}}>
-              <span className="material-icons" style={{verticalAlign: 'middle'}}>
-                tune
-              </span>
+            onClick={() => { toggleFilters(); }}>
+            <span className="material-icons" style={{ verticalAlign: 'middle' }}>
+              tune
+            </span>
           </button>
 
         </div>
