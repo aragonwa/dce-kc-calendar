@@ -1,7 +1,0 @@
-.modalBtn:focus {
-  outline-style: auto !important;
-  outline-width: unset !important;
-}
-.filterVisibility:not(.visible) {
-  visibility: hidden;
-}
