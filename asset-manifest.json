@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/dce-kc-calendar/static/css/main.fcaa8f22.css",
+    "main.js": "/dce-kc-calendar/static/js/main.4143cf32.js",
+    "index.html": "/dce-kc-calendar/index.html",
+    "main.fcaa8f22.css.map": "/dce-kc-calendar/static/css/main.fcaa8f22.css.map",
+    "main.4143cf32.js.map": "/dce-kc-calendar/static/js/main.4143cf32.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.fcaa8f22.css",
+    "static/js/main.4143cf32.js"
+  ]
+}
